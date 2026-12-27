@@ -29,7 +29,7 @@ body{font-family:var(--font);background:var(--gris-bg);color:var(--noir);min-hei
 .login-box{background:var(--blanc);border-radius:16px;padding:48px 40px;width:440px;
   box-shadow:0 24px 64px rgba(0,0,0,.3)}
 .login-logo{max-width:280px;max-height:70px;margin-bottom:16px;display:block;margin-left:auto;margin-right:auto;object-fit:contain}
-.login-sep{border:none;border-top:2px solid var(--vert-clair);margin:16px 0}
+.login-sep{border:none;border-top:1px solid var(--gris-bord);margin:16px 0}
 .login-title{font-size:13px;font-weight:600;color:var(--vert-fonce);letter-spacing:.05em;
   text-transform:uppercase;text-align:center;margin-bottom:4px}
 .login-sub{font-size:11px;color:var(--gris-text);text-align:center;margin-bottom:24px}
@@ -50,10 +50,10 @@ body{font-family:var(--font);background:var(--gris-bg);color:var(--noir);min-hei
 .leaflet-popup-tip-container{display:none!important}
 .leaflet-popup-close-button{color:rgba(255,255,255,.35)!important;top:10px!important;right:12px!important;font-size:16px!important}
 .leaflet-popup-content{margin:0!important;padding:14px 18px!important}
-.leaflet-container .leaflet-control-attribution{background:rgba(0,0,0,.45)!important;color:rgba(255,255,255,.25)!important;font-size:9px!important;border-radius:4px!important}
-.leaflet-container .leaflet-control-attribution a{color:rgba(0,160,60,.6)!important}
-.leaflet-bar a{background:rgba(8,20,10,.9)!important;color:rgba(0,200,80,.8)!important;border-color:rgba(0,180,70,.25)!important}
-.leaflet-bar a:hover{background:rgba(0,80,30,.5)!important}
+.leaflet-container .leaflet-control-attribution{background:rgba(255,255,255,.85)!important;color:#5a6e62!important;font-size:10px!important;border-radius:4px!important}
+.leaflet-container .leaflet-control-attribution a{color:#1a5319!important}
+.leaflet-bar a{background:#fff!important;color:#1a5319!important;border-color:#d4ddd8!important}
+.leaflet-bar a:hover{background:#eef2ee!important}
 /* MAIN */
 #mainApp{display:none}
 /* TOPBAR */
@@ -76,12 +76,12 @@ body{font-family:var(--font);background:var(--gris-bg);color:var(--noir);min-hei
   cursor:pointer;font-family:var(--font)}
 .btn-logout:hover{background:rgba(255,255,255,.2)}
 /* TABS */
-.tabs{background:var(--blanc);border-bottom:2px solid var(--gris-bord);padding:0 24px;display:flex}
+.tabs{background:var(--blanc);border-bottom:1px solid var(--gris-bord);padding:0 24px;display:flex}
 .tab{padding:13px 18px;font-size:12px;font-weight:500;color:var(--gris-text);cursor:pointer;
   border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;
   display:flex;align-items:center;gap:6px;user-select:none}
 .tab:hover{color:var(--vert)}
-.tab.active{color:var(--vert-fonce);border-bottom-color:var(--vert);font-weight:600}
+.tab.active{color:var(--vert-fonce);background:var(--vert-pale);font-weight:600}
 .tab-badge{background:var(--rouge);color:#fff;border-radius:10px;padding:1px 6px;font-size:9px;font-weight:700}
 /* CONTENT */
 .content{padding:22px 24px;max-width:1400px;margin:0 auto}
@@ -91,11 +91,6 @@ body{font-family:var(--font);background:var(--gris-bg);color:var(--noir);min-hei
 .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
 .kpi-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
 .kpi{background:var(--blanc);border-radius:12px;padding:18px;border:1.5px solid var(--gris-bord);position:relative;overflow:hidden}
-.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:3px}
-.kpi.green::before{background:var(--vert)}
-.kpi.red::before{background:var(--rouge)}
-.kpi.orange::before{background:var(--orange)}
-.kpi.yellow::before{background:var(--jaune)}
 .kpi-ico{font-size:22px;margin-bottom:8px;display:block}
 .kpi-val{font-size:30px;font-weight:700;font-family:var(--mono);line-height:1;margin-bottom:3px}
 .kpi-lbl{font-size:10px;font-weight:600;color:var(--gris-text);text-transform:uppercase;letter-spacing:.05em}
@@ -117,7 +112,7 @@ body{font-family:var(--font);background:var(--gris-bg);color:var(--noir);min-hei
 table{width:100%;border-collapse:collapse;font-size:12px}
 thead th{background:var(--vert-pale);color:var(--vert-fonce);font-weight:600;
   text-transform:uppercase;letter-spacing:.04em;font-size:10px;padding:9px 12px;
-  text-align:left;border-bottom:2px solid var(--vert-clair)}
+  text-align:left;border-bottom:1px solid var(--gris-bord)}
 tbody td{padding:10px 12px;border-bottom:1px solid var(--gris-bord);color:var(--noir)}
 tbody tr:hover{background:var(--vert-pale)}
 tbody tr:last-child td{border-bottom:none}
@@ -166,7 +161,8 @@ tbody tr:last-child td{border-bottom:none}
   border-radius:8px;padding:10px 14px;font-size:12px;color:var(--vert-fonce);
   font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 /* MAP */
-#burkinaMap{height:460px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#0a1a10 0%,#0f2318 100%);position:relative}
+#burkinaMap{height:460px;border-radius:10px;overflow:hidden;background:#eef2ee;position:relative}
+#burkinaMap .leaflet-tile-pane{filter:grayscale(1);opacity:.6}
 #burkinaMap svg{display:block}
 .map-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
 .legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--gris-text)}
@@ -191,9 +187,6 @@ tbody tr:last-child td{border-bottom:none}
 /* DISEASE CARDS */
 .disease-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
 .disease-card{background:var(--blanc);border:1.5px solid var(--gris-bord);border-radius:10px;padding:14px;position:relative;overflow:hidden}
-.disease-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--vert)}
-.disease-card.dc-high::before{background:var(--rouge)}
-.disease-card.dc-med::before{background:var(--orange)}
 .disease-name{font-size:12px;font-weight:600;color:var(--noir);margin-bottom:8px}
 .disease-stat{font-size:22px;font-weight:700;font-family:var(--mono);color:var(--noir);line-height:1}
 .disease-meta{font-size:10px;color:var(--gris-text);margin-top:6px;line-height:1.5}
@@ -216,9 +209,11 @@ tbody tr:last-child td{border-bottom:none}
   .charts-2,.charts-32{grid-template-columns:1fr}
   .prov-list,.form-row{grid-template-columns:1fr}
 }
+.ico{display:inline-block;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex-shrink:0}
 </style>
 </head>
 <body>
+<svg style="display:none" aria-hidden="true"><symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol><symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M12 11v9M9 6.5a3 3 0 0 1 6 0M8 10 4 7M16 10l4-3M8 13H3M16 13h5M8 16l-4 3M16 16l4 3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V7M18 17v-3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M21.8 10A10 10 0 1 1 17 3.34"/><path d="m9 11 3 3L22 4"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2zM17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol></svg>
 
 <!-- LOGIN -->
 <div id="loginScreen">
@@ -270,7 +265,7 @@ tbody tr:last-child td{border-bottom:none}
     <div class="tab" onclick="showTab('provinces')">Par province</div>
     <div class="tab" onclick="showTab('diagnostics')">Diagnostics</div>
     <div class="tab" onclick="showTab('rapports')">Rapports</div>
-    <div class="tab" onclick="showTab('maladies')">🦠 Maladies</div>
+    <div class="tab" onclick="showTab('maladies')"><svg class=ico aria-hidden=true><use href=#i-bug></use></svg> Maladies</div>
     <div class="tab" onclick="showTab('compte')">Mon compte</div>
     <div class="tab" id="tabAdmin" style="display:none" onclick="showTab('admin')">Admin utilisateurs</div>
   </div>
@@ -281,13 +276,13 @@ tbody tr:last-child td{border-bottom:none}
       <div id="scopeBanner" class="scope-banner" style="display:none"></div>
       <div class="stitle">Indicateurs - 6 derniers mois</div>
       <div class="kpi-grid">
-        <div class="kpi red"><span class="kpi-ico">🔴</span><div class="kpi-val" id="kv1">-</div><div class="kpi-lbl">Alertes critiques</div><div class="kpi-sub" id="ks1">Chargement...</div></div>
-        <div class="kpi orange"><span class="kpi-ico">🟠</span><div class="kpi-val" id="kv2">-</div><div class="kpi-lbl">Zones à surveiller</div><div class="kpi-sub" id="ks2">Sur les provinces</div></div>
-        <div class="kpi green"><span class="kpi-ico">🟢</span><div class="kpi-val" id="kv3">-</div><div class="kpi-lbl">Diagnostics (6 mois)</div><div class="kpi-sub" id="ks3">Chargement...</div></div>
-        <div class="kpi yellow"><span class="kpi-ico">🟡</span><div class="kpi-val" id="kv4">-</div><div class="kpi-lbl">Agriculteurs actifs</div><div class="kpi-sub" id="ks4">Chargement...</div></div>
+        <div class="kpi red"><span class="kpi-ico"><svg class=ico aria-hidden=true><use href=#i-alert></use></svg></span><div class="kpi-val" id="kv1">-</div><div class="kpi-lbl">Alertes critiques</div><div class="kpi-sub" id="ks1">Chargement...</div></div>
+        <div class="kpi orange"><span class="kpi-ico"><svg class=ico aria-hidden=true><use href=#i-eye></use></svg></span><div class="kpi-val" id="kv2">-</div><div class="kpi-lbl">Zones à surveiller</div><div class="kpi-sub" id="ks2">Sur les provinces</div></div>
+        <div class="kpi green"><span class="kpi-ico"><svg class=ico aria-hidden=true><use href=#i-clipboard></use></svg></span><div class="kpi-val" id="kv3">-</div><div class="kpi-lbl">Diagnostics (6 mois)</div><div class="kpi-sub" id="ks3">Chargement...</div></div>
+        <div class="kpi yellow"><span class="kpi-ico"><svg class=ico aria-hidden=true><use href=#i-users></use></svg></span><div class="kpi-val" id="kv4">-</div><div class="kpi-lbl">Agriculteurs actifs</div><div class="kpi-sub" id="ks4">Chargement...</div></div>
       </div>
       <div id="alertBanner" style="display:none" class="alert-banner">
-        <div style="font-size:20px;flex-shrink:0">🔴</div>
+        <div style="font-size:20px;flex-shrink:0"><svg class=ico aria-hidden=true><use href=#i-alert></use></svg></div>
         <div><h4 id="alertBannerTitle"></h4><p id="alertBannerText"></p></div>
       </div>
       <div class="charts-2">
@@ -327,22 +322,22 @@ tbody tr:last-child td{border-bottom:none}
   <div id="tab-provinces" class="tab-panel">
     <div class="content">
       <div class="stats-row">
-        <div class="stat-mini"><span style="font-size:18px">🗺️</span><div><div class="stat-mini-val" id="statProv">-</div><div class="stat-mini-lbl">Provinces actives</div></div></div>
-        <div class="stat-mini"><span style="font-size:18px">📊</span><div><div class="stat-mini-val" id="statDiag">-</div><div class="stat-mini-lbl">Total diagnostics (6 mois)</div></div></div>
-        <div class="stat-mini"><span style="font-size:18px">📍</span><div><div class="stat-mini-val" id="statReg">-</div><div class="stat-mini-lbl">Régions couvertes</div></div></div>
+        <div class="stat-mini"><span style="font-size:18px"><svg class=ico aria-hidden=true><use href=#i-map></use></svg></span><div><div class="stat-mini-val" id="statProv">-</div><div class="stat-mini-lbl">Provinces actives</div></div></div>
+        <div class="stat-mini"><span style="font-size:18px"><svg class=ico aria-hidden=true><use href=#i-chart></use></svg></span><div><div class="stat-mini-val" id="statDiag">-</div><div class="stat-mini-lbl">Total diagnostics (6 mois)</div></div></div>
+        <div class="stat-mini"><span style="font-size:18px"><svg class=ico aria-hidden=true><use href=#i-pin></use></svg></span><div><div class="stat-mini-val" id="statReg">-</div><div class="stat-mini-lbl">Régions couvertes</div></div></div>
       </div>
 
       <!-- CARTE BURKINA FASO -->
       <div class="card" style="margin-bottom:16px">
-        <div class="card-title">🗺️ Carte phytosanitaire - Burkina Faso</div>
+        <div class="card-title"><svg class=ico aria-hidden=true><use href=#i-map></use></svg> Carte phytosanitaire - Burkina Faso</div>
         <div class="card-sub">Densité des diagnostics CultivaTech par région - 6 derniers mois</div>
         <div id="burkinaMap"></div>
         <div class="map-legend" id="mapLegend">
-          <div class="legend-item"><div class="legend-dot" style="background:#0f2318;border:1px solid #2d4a35"></div> Aucun diagnostic</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#164d2e"></div> Faible (1-5)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#1b7a42"></div> Modéré (6-15)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#c87c1a"></div> Élevé (16-30)</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#a82419"></div> Critique (30+)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#ffffff;border:1px solid #9db3a4"></div> Aucun diagnostic</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#b7dfc3"></div> Faible (1-5)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#4fa86d"></div> Modéré (6-15)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#e08a1e"></div> Élevé (16-30)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#b3261e"></div> Critique (30+)</div>
         </div>
       </div>
 
@@ -385,13 +380,13 @@ tbody tr:last-child td{border-bottom:none}
           <option value="90">3 derniers mois</option>
           <option value="180" selected>6 derniers mois</option>
         </select>
-        <button class="fbtn" onclick="exportRapportCSV()">📥 Exporter les données</button>
-        <button class="fbtn" onclick="generatePDFReport()">📄 Générer PDF</button>
+        <button class="fbtn" onclick="exportRapportCSV()"><svg class=ico aria-hidden=true><use href=#i-download></use></svg> Exporter les données</button>
+        <button class="fbtn" onclick="generatePDFReport()"><svg class=ico aria-hidden=true><use href=#i-file></use></svg> Générer PDF</button>
       </div>
       <div class="kpi-grid-3">
-        <div class="kpi green"><span class="kpi-ico">📋</span><div class="kpi-val" id="rapKv1">-</div><div class="kpi-lbl">Total diagnostics</div><div class="kpi-sub" id="rapKv1Sub">Chargement...</div></div>
-        <div class="kpi orange"><span class="kpi-ico">⚠️</span><div class="kpi-val" id="rapKv2">-</div><div class="kpi-lbl">Alertes générées</div><div class="kpi-sub" id="rapKv2Sub">Actives et résolues</div></div>
-        <div class="kpi green"><span class="kpi-ico">🗺️</span><div class="kpi-val" id="rapKv3">-</div><div class="kpi-lbl">Couverture provinciale</div><div class="kpi-sub" id="rapKv3Sub">Sur 47 provinces</div></div>
+        <div class="kpi green"><span class="kpi-ico"><svg class=ico aria-hidden=true><use href=#i-clipboard></use></svg></span><div class="kpi-val" id="rapKv1">-</div><div class="kpi-lbl">Total diagnostics</div><div class="kpi-sub" id="rapKv1Sub">Chargement...</div></div>
+        <div class="kpi orange"><span class="kpi-ico"><svg class=ico aria-hidden=true><use href=#i-alert></use></svg></span><div class="kpi-val" id="rapKv2">-</div><div class="kpi-lbl">Alertes générées</div><div class="kpi-sub" id="rapKv2Sub">Actives et résolues</div></div>
+        <div class="kpi green"><span class="kpi-ico"><svg class=ico aria-hidden=true><use href=#i-map></use></svg></span><div class="kpi-val" id="rapKv3">-</div><div class="kpi-lbl">Couverture provinciale</div><div class="kpi-sub" id="rapKv3Sub">Sur 47 provinces</div></div>
       </div>
       <div class="charts-2">
         <div class="card"><div class="card-title">Évolution mensuelle</div><div class="card-sub" id="monthlyChartSub">Diagnostics reçus par mois</div><div style="height:250px"><canvas id="cMensuel"></canvas></div></div>
@@ -413,7 +408,7 @@ tbody tr:last-child td{border-bottom:none}
         <div style="grid-column:1/-1;text-align:center;color:var(--gris-text);padding:40px;font-size:12px">Chargement des données...</div>
       </div>
       <div class="card">
-        <div class="card-title">📋 Recommandations phytosanitaires DGPV</div>
+        <div class="card-title"><svg class=ico aria-hidden=true><use href=#i-clipboard></use></svg> Recommandations phytosanitaires DGPV</div>
         <div class="card-sub">Fiches techniques par pathogène - Guide pratique terrain Burkina Faso</div>
         <div id="diseaseRecosList" style="display:flex;flex-direction:column;gap:10px;margin-top:10px"></div>
       </div>
@@ -425,14 +420,14 @@ tbody tr:last-child td{border-bottom:none}
     <div class="modal-box">
       <div class="modal-title" id="modalAlertTitle">Alerte phytosanitaire</div>
       <div class="modal-sub" id="modalAlertSub"></div>
-      <div id="modalExistingAction" style="display:none;background:var(--vert-pale);border-left:3px solid var(--vert);border-radius:6px;padding:10px 12px;font-size:11px;color:var(--vert-fonce);margin-bottom:12px"></div>
+      <div id="modalExistingAction" style="display:none;background:var(--vert-pale);border-radius:6px;padding:10px 12px;font-size:11px;color:var(--vert-fonce);margin-bottom:12px"></div>
       <div>
         <label class="lbl" style="margin-bottom:5px;display:block">Note DGPV / Action effectuée</label>
         <textarea id="modalNote" style="width:100%;border:1.5px solid var(--gris-bord);border-radius:7px;padding:10px;font-family:var(--font);font-size:12px;height:90px;outline:none;resize:none;color:var(--noir)" placeholder="Saisir une observation, action effectuée, résultat intervention..."></textarea>
       </div>
       <div class="modal-acts">
-        <button class="btn-treated" onclick="markAlertTreated()">✅ Marquer traité</button>
-        <button class="btn-treated" style="background:var(--orange)" onclick="saveAlertNote()">💾 Sauvegarder note</button>
+        <button class="btn-treated" onclick="markAlertTreated()"><svg class=ico aria-hidden=true><use href=#i-check></use></svg> Marquer traité</button>
+        <button class="btn-treated" style="background:var(--orange)" onclick="saveAlertNote()"><svg class=ico aria-hidden=true><use href=#i-save></use></svg> Sauvegarder note</button>
         <button class="btn-cancel-m" onclick="closeAlertModal()">Fermer</button>
       </div>
     </div>
@@ -595,13 +590,13 @@ async function adminFetch(functionName, options) {
 // ════════════════════════════════════════════════════════════════════
 function initApp() {
   var scopeBadge = currentUser.scope === 'national'
-    ? '<span class="badge b-green">🌍 National</span>'
-    : '<span class="badge b-orange">📍 ' + escapeHtml(currentUser.region) + '</span>'
+    ? '<span class="badge b-green"><svg class=ico aria-hidden=true><use href=#i-globe></use></svg> National</span>'
+    : '<span class="badge b-orange"><svg class=ico aria-hidden=true><use href=#i-pin></use></svg> ' + escapeHtml(currentUser.region) + '</span>'
   document.getElementById('topbarUname').innerHTML = escapeHtml(currentUser.full_name) + ' ' + scopeBadge
   document.getElementById('topbarAvatar').textContent = (currentUser.full_name && currentUser.full_name[0] || 'U').toUpperCase()
   if (currentUser.scope === 'regional') {
     var banner = document.getElementById('scopeBanner')
-    if (banner) { banner.style.display = 'flex'; banner.innerHTML = '🔍 Vous visualisez les données de la région : <strong>' + currentUser.region + '</strong> (' + (currentUser.provinces && currentUser.provinces.length || 0) + ' provinces)' }
+    if (banner) { banner.style.display = 'flex'; banner.innerHTML = '<svg class=ico aria-hidden=true><use href=#i-search></use></svg> Vous visualisez les données de la région : <strong>' + currentUser.region + '</strong> (' + (currentUser.provinces && currentUser.provinces.length || 0) + ' provinces)' }
   }
   if (currentUser.role === 'admin') document.getElementById('tabAdmin').style.display = 'flex'
   document.getElementById('loginScreen').style.display = 'none'
@@ -849,7 +844,7 @@ async function loadAlerts() {
         '<td><strong>' + (a.case_count||0) + '</strong></td>' +
         '<td>' + (a.last_updated ? new Date(a.last_updated).toLocaleDateString('fr-FR') : '-') + '</td>' +
         '<td>' + alertStatusBadge(a) + '</td>' +
-        '<td><button class="btn-action' + (isDone?' done':'') + '" onclick="openAlertModal(' + JSON.stringify(JSON.stringify(a)).slice(1,-1) + ')">📝 Action</button></td></tr>'
+        '<td><button class="btn-action' + (isDone?' done':'') + '" onclick="openAlertModal(' + JSON.stringify(JSON.stringify(a)).slice(1,-1) + ')"><svg class=ico aria-hidden=true><use href=#i-pen></use></svg> Action</button></td></tr>'
     }).join('') || '<tr><td colspan="8" style="text-align:center;padding:20px">Aucune alerte active</td></tr>'
   } catch(e) { console.error('Erreur alertes:', e); document.getElementById('alertsTbody').innerHTML = '<tr><td colspan="8" style="text-align:center">Erreur de chargement</td></tr>' }
 }
@@ -911,7 +906,7 @@ async function loadProvinces() {
   } catch(e) { console.error('Erreur provinces:', e) }
 }
 
-// ── Carte Leaflet - tuiles CartoDB Dark + choroplèthe GeoJSON ──────────
+// ── Carte Leaflet - fond OpenStreetMap + régions colorées ──────────
 async function renderBurkinaMap(stats) {
   if (!stats) stats = {}
   var provincesData = stats.provinces_data || []
@@ -938,17 +933,18 @@ async function renderBurkinaMap(stats) {
     return null
   }
   function diagColor(c) {
-    if (!c)    return '#0c1e13'
-    if (c<=3)  return '#194530'
-    if (c<=10) return '#1d7040'
-    if (c<=25) return '#b87218'
-    return '#992018'
+    // Mêmes seuils et couleurs que la légende (#mapLegend)
+    if (!c)    return '#ffffff'
+    if (c<=5)  return '#b7dfc3'
+    if (c<=15) return '#4fa86d'
+    if (c<=30) return '#e08a1e'
+    return '#b3261e'
   }
   function diagLabel(c) {
     if (!c)    return null
-    if (c<=3)  return {txt:'Faible',   col:'#4de894'}
-    if (c<=10) return {txt:'Modéré',   col:'#68e8a0'}
-    if (c<=25) return {txt:'Élevé',    col:'#f0a030'}
+    if (c<=5)  return {txt:'Faible',   col:'#4de894'}
+    if (c<=15) return {txt:'Modéré',   col:'#68e8a0'}
+    if (c<=30) return {txt:'Élevé',    col:'#f0a030'}
     return           {txt:'Critique',  col:'#e85050'}
   }
 
@@ -975,9 +971,9 @@ async function renderBurkinaMap(stats) {
       zoomControl: true, scrollWheelZoom: false, attributionControl: true
     })
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; <a href="https://osm.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-      subdomains: 'abcd', maxZoom: 19, detectRetina: true
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://osm.org/copyright">OpenStreetMap</a> | Régions : <a href="https://www.geoboundaries.org">geoBoundaries</a> (CC BY 4.0)',
+      maxZoom: 19
     }).addTo(map)
 
     // Tooltip personnalisé
@@ -1001,10 +997,10 @@ async function renderBurkinaMap(stats) {
 
     // ── Overlay GeoJSON choroplèthe (non-bloquant) ────────────────────
     ;(async function loadOverlay() {
-      var GEO_CACHE = 'bfa_geo_v3'
+      var GEO_CACHE = 'bfa_geo_v4'
       var URLS = [
-        'https://cdn.jsdelivr.net/gh/wmgeolab/geoBoundaries@main/releaseData/gbOpen/BFA/ADM1/geoBoundaries-BFA-ADM1.geojson',
-        'https://raw.githubusercontent.com/wmgeolab/geoBoundaries/main/releaseData/gbOpen/BFA/ADM1/geoBoundaries-BFA-ADM1.geojson'
+        'https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/BFA/ADM1/geoBoundaries-BFA-ADM1_simplified.geojson',
+        'https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/BFA/ADM1/geoBoundaries-BFA-ADM1.geojson'
       ]
       var geojson = null
       try { var c = sessionStorage.getItem(GEO_CACHE); if (c) geojson = JSON.parse(c) } catch(e){}
@@ -1052,7 +1048,7 @@ async function renderBurkinaMap(stats) {
           var sz = cnt > 0 ? Math.min(10 + cnt * 0.6, 22) : 6
           var marker = L.circleMarker([r.lat, r.lon], {
             radius: sz, fillColor: col, fillOpacity: 0.82,
-            color: 'rgba(0,200,80,0.55)', weight: 1.5
+            color: '#5d7a68', weight: 1.5
           }).addTo(map)
           ;(function(rr, cc, lb, col2) {
             marker.on('mouseover', function(ev) {
@@ -1084,7 +1080,7 @@ async function renderBurkinaMap(stats) {
         style: function(f) {
           var rn = matchRegion(f.properties.shapeName || f.properties.NAME_1 || f.properties.name || '')
           var cnt = rn ? (regCounts[rn] || 0) : 0
-          return { fillColor: diagColor(cnt), fillOpacity: 0.72, color: 'rgba(0,200,80,0.4)', weight: 1.5 }
+          return { fillColor: diagColor(cnt), fillOpacity: cnt ? 0.75 : 0.35, color: '#5d7a68', weight: 1 }
         },
         onEachFeature: function(f, layer) {
           var rn = matchRegion(f.properties.shapeName || f.properties.NAME_1 || f.properties.name || '')
@@ -1093,7 +1089,7 @@ async function renderBurkinaMap(stats) {
           var displayName = rn || f.properties.shapeName || f.properties.NAME_1 || '?'
           layer.on('mouseover', function(ev) {
             var vc = lbl ? lbl.col : 'rgba(255,255,255,.3)'
-            layer.setStyle({fillOpacity: 0.9, color: 'rgba(0,230,90,0.75)', weight: 2.5})
+            layer.setStyle({fillOpacity: 0.9, color: '#1a5319', weight: 2})
             tip.innerHTML =
               '<div style="font-size:9.5px;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.12em;margin-bottom:5px">Région</div>'+
               '<div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:12px;line-height:1.25">'+escapeHtml(displayName)+'</div>'+
@@ -1257,17 +1253,16 @@ function generatePDFReport() {
   html += '.cover p{font-size:14px;opacity:.8;margin:4px 0}'
   html += '.cover .badge{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:4px 14px;font-size:12px;margin-top:14px}'
   html += '.body{padding:40px 50px}'
-  html += 'h2{color:#006b32;font-size:16px;border-bottom:2px solid #e8f7ef;padding-bottom:8px;margin:28px 0 14px}'
+  html += 'h2{color:#006b32;font-size:16px;border-bottom:1px solid #d4ddd8;padding-bottom:8px;margin:28px 0 14px}'
   html += '.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:6px}'
-  html += '.kpi-card{background:#f4f6f5;padding:16px;border-radius:8px;text-align:center;border-top:3px solid #009e4b}'
-  html += '.kpi-card.red{border-top-color:#c0392b}.kpi-card.orange{border-top-color:#e67e22}'
+  html += '.kpi-card{background:#f4f6f5;padding:16px;border-radius:8px;text-align:center}'
   html += '.kv{font-size:30px;font-weight:700;margin-bottom:3px}.kl{font-size:11px;color:#5a6e62;text-transform:uppercase;letter-spacing:.04em}'
   html += '.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}'
   html += '.chart-box{background:#f9fafa;border:1px solid #e0e8e3;border-radius:8px;padding:12px}'
   html += '.chart-label{font-size:11px;font-weight:600;color:#5a6e62;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}'
   html += '.chart-box img{width:100%;height:auto;border-radius:4px}'
   html += 'table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:18px}'
-  html += 'thead th{background:#e8f7ef;color:#006b32;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.04em;padding:9px 12px;text-align:left;border-bottom:2px solid #c8edd8}'
+  html += 'thead th{background:#e8f7ef;color:#006b32;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.04em;padding:9px 12px;text-align:left;border-bottom:1px solid #d4ddd8}'
   html += 'tbody td{padding:9px 12px;border-bottom:1px solid #ebebeb}'
   html += 'tbody tr:nth-child(even) td{background:#fafafa}'
   html += '.footer{background:#f4f6f5;padding:16px 50px;text-align:center;font-size:10px;color:#5a6e62;border-top:1px solid #d4ddd8}'
@@ -1279,13 +1274,13 @@ function generatePDFReport() {
   html += '<div style="font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">Ministère de l\'Agriculture, des Ressources Animales et Halieutiques - Burkina Faso</div>'
   html += '<h1>Rapport de Surveillance Phytosanitaire</h1>'
   html += '<p style="font-size:18px;font-weight:300;margin:0">CultivaTech × DGPV / SNPV</p>'
-  html += '<div class="badge">📅 Période : ' + periodText + '</div>&nbsp;<div class="badge">🕐 Généré le ' + new Date().toLocaleDateString('fr-FR') + ' à ' + new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}) + '</div>'
+  html += '<div class="badge">Période : ' + periodText + '</div>&nbsp;<div class="badge">Généré le ' + new Date().toLocaleDateString('fr-FR') + ' à ' + new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}) + '</div>'
   html += '</div>'
 
   html += '<div class="body">'
 
   // KPIs
-  html += '<h2>📊 Indicateurs clés</h2>'
+  html += '<h2>Indicateurs clés</h2>'
   html += '<div class="kpi-grid">'
   html += '<div class="kpi-card"><div class="kv">' + totalDiag + '</div><div class="kl">Diagnostics</div></div>'
   html += '<div class="kpi-card red"><div class="kv" style="color:#c0392b">' + (stats.critical_alerts||0) + '</div><div class="kl">Alertes critiques</div></div>'
@@ -1296,7 +1291,7 @@ function generatePDFReport() {
 
   // Graphiques
   if (imgCultures || imgUrgence) {
-    html += '<h2>📈 Visualisations</h2><div class="chart-row">'
+    html += '<h2><svg class=ico aria-hidden=true><use href=#i-trend></use></svg> Visualisations</h2><div class="chart-row">'
     if (imgCultures) html += '<div class="chart-box"><div class="chart-label">Diagnostics par culture</div><img src="' + imgCultures + '"></div>'
     if (imgUrgence) html += '<div class="chart-box"><div class="chart-label">Répartition par urgence</div><img src="' + imgUrgence + '"></div>'
     html += '</div>'
@@ -1309,7 +1304,7 @@ function generatePDFReport() {
   }
 
   // Top maladies
-  html += '<h2>🦠 Top 10 pathogènes</h2>'
+  html += '<h2>Top 10 pathogènes</h2>'
   html += '<table><thead><tr><th>#</th><th>Pathogène / Ravageur</th><th>Nombre de cas</th><th>% du total</th></tr></thead><tbody>'
   if (topDiseases.length) {
     topDiseases.forEach(function(d,i){ html += '<tr><td>' + (i+1) + '</td><td><strong>' + escapeHtml(d.name) + '</strong></td><td>' + d.count + '</td><td>' + (totalDiag ? Math.round((d.count/totalDiag)*100) : 0) + '%</td></tr>' })
@@ -1317,7 +1312,7 @@ function generatePDFReport() {
   html += '</tbody></table>'
 
   // Top provinces
-  html += '<h2>🗺️ Top 10 provinces</h2>'
+  html += '<h2>Top 10 provinces</h2>'
   html += '<table><thead><tr><th>Province</th><th>Région</th><th>Diagnostics</th><th>%</th></tr></thead><tbody>'
   var topProvs = (stats.provinces_data||[]).slice(0,10)
   if (topProvs.length) {
@@ -1328,8 +1323,8 @@ function generatePDFReport() {
   // Résumé exécutif
   var execSummary = (document.getElementById('resumeExecutif') || {}).innerHTML || ''
   if (execSummary && execSummary !== 'Chargement...') {
-    html += '<h2>📋 Résumé exécutif DGPV</h2>'
-    html += '<div style="background:#f4f6f5;border-left:4px solid #009e4b;padding:16px 18px;border-radius:6px;font-size:12px;line-height:1.8">' + execSummary + '</div>'
+    html += '<h2><svg class=ico aria-hidden=true><use href=#i-clipboard></use></svg> Résumé exécutif DGPV</h2>'
+    html += '<div style="background:#f4f6f5;padding:16px 18px;border-radius:6px;font-size:12px;line-height:1.8">' + execSummary + '</div>'
   }
 
   html += '</div>'
@@ -1364,7 +1359,7 @@ async function saveAccount() {
   try {
     var result = await adminFetch('update-dashboard-profile', {method:'POST', body:body})
     if (result.token) { adminToken = result.token; currentUser = result.user }
-    var scopeBadge = currentUser.scope === 'national' ? '<span class="badge b-green">🌍 National</span>' : '<span class="badge b-orange">📍 ' + escapeHtml(currentUser.region) + '</span>'
+    var scopeBadge = currentUser.scope === 'national' ? '<span class="badge b-green"><svg class=ico aria-hidden=true><use href=#i-globe></use></svg> National</span>' : '<span class="badge b-orange"><svg class=ico aria-hidden=true><use href=#i-pin></use></svg> ' + escapeHtml(currentUser.region) + '</span>'
     document.getElementById('topbarUname').innerHTML = escapeHtml(currentUser.full_name) + ' ' + scopeBadge
     document.getElementById('topbarAvatar').textContent = (currentUser.full_name && currentUser.full_name[0] || 'U').toUpperCase()
     document.getElementById('cmpOldPass').value = ''; document.getElementById('cmpNewPass').value = ''; document.getElementById('cmpConfPass').value = ''
@@ -1467,7 +1462,7 @@ function openAlertModal(alertJson) {
     var existing = document.getElementById('modalExistingAction')
     if (action) {
       existing.style.display = 'block'
-      existing.innerHTML = (action.status === 'traité' ? '✅ Traité' : '💾 Note') + ' par <strong>' + escapeHtml(action.updatedBy||'DGPV') + '</strong> le ' + new Date(action.updatedAt).toLocaleDateString('fr-FR') + (action.notes ? '<br><em>' + escapeHtml(action.notes) + '</em>' : '')
+      existing.innerHTML = (action.status === 'traité' ? '<svg class=ico aria-hidden=true><use href=#i-check></use></svg> Traité' : '<svg class=ico aria-hidden=true><use href=#i-save></use></svg> Note') + ' par <strong>' + escapeHtml(action.updatedBy||'DGPV') + '</strong> le ' + new Date(action.updatedAt).toLocaleDateString('fr-FR') + (action.notes ? '<br><em>' + escapeHtml(action.notes) + '</em>' : '')
     } else { existing.style.display = 'none' }
     document.getElementById('modalNote').value = (action && action.notes) || ''
     document.getElementById('alertModal').style.display = 'flex'
@@ -1504,7 +1499,7 @@ function markAlertTreated() {
     updatedAt: new Date().toISOString()
   }
   localStorage.setItem('cultivatech_alert_actions', JSON.stringify(alertActions))
-  toast('Alerte marquée comme traitée ✅')
+  toast('Alerte marquée comme traitée')
   closeAlertModal()
   loadAlerts()
 }
@@ -1521,47 +1516,47 @@ var DISEASE_RECOS = {
   'Mildiou': {
     desc:'Champignon Phytophthora infestans - se développe par temps humide >20°C. Taches huileuses sur feuilles puis nécrose brune.',
     reco:'• Appliquer fongicide cuivrique (Bouillie bordelaise 1%) avant les pluies\n• Éliminer les feuilles atteintes et brûler\n• Améliorer le drainage des parcelles\n• Éviter l\'arrosage par aspersion le soir',
-    cultures:'Tomate, Pomme de terre',icon:'🟤'
+    cultures:'Tomate, Pomme de terre',icon:'<svg class=ico aria-hidden=true><use href=#i-bug></use></svg>'
   },
   'Pucerons': {
     desc:'Insectes suceurs (Aphididae) - se multiplient rapidement en saison sèche. Transmettent des virus. Feuilles recroquevillées et miellat.',
     reco:'• Traitement insecticide biologique à base de neem (Azadirachta indica)\n• Introduire des prédateurs naturels (coccinelles)\n• Lâchers de guêpes parasitoïdes\n• Supprimer les foyers dès apparition',
-    cultures:'Tomate, Oignon, Chou, Haricot',icon:'🟢'
+    cultures:'Tomate, Oignon, Chou, Haricot',icon:'<svg class=ico aria-hidden=true><use href=#i-bug></use></svg>'
   },
   'Foreurs de tige': {
     desc:'Larves de Sesamia calamistis et Eldana saccharina - pénètrent dans la tige. Trous d\'entrée, sciure, cœurs morts caractéristiques.',
     reco:'• Pose de pièges phéromonaux dès floraison\n• Lâchers de trichogrammes (parasitoïdes des œufs)\n• Traitement insecticide granulé à la base du plant\n• Destruction des résidus de culture après récolte',
-    cultures:'Maïs, Sorgho, Mil, Canne',icon:'🟡'
+    cultures:'Maïs, Sorgho, Mil, Canne',icon:'<svg class=ico aria-hidden=true><use href=#i-bug></use></svg>'
   },
   'Bruzone': {
     desc:'Champignon Magnaporthe oryzae (Pyriculariose) - très destructeur sur riz. Taches en losange gris-brun sur feuilles et panicules.',
     reco:'• Fongicide systémique (tricyclazole) à la montaison\n• Réduire les apports d\'azote\n• Utiliser des variétés résistantes\n• Assèchement temporaire de la parcelle',
-    cultures:'Riz',icon:'🔴'
+    cultures:'Riz',icon:'<svg class=ico aria-hidden=true><use href=#i-bug></use></svg>'
   },
   'Anthracnose': {
     desc:'Champignon Colletotrichum - taches nécrotiques concentriques sur fruits et feuilles, lésions déprimées orangées.',
     reco:'• Fongicide à base de mancozèbe ou captane\n• Éviter les blessures mécaniques à la récolte\n• Rotation culturale (minimum 2 ans)\n• Sélection de semences saines certifiées',
-    cultures:'Tomate, Haricot, Igname',icon:'🟠'
+    cultures:'Tomate, Haricot, Igname',icon:'<svg class=ico aria-hidden=true><use href=#i-bug></use></svg>'
   },
   'Cercosporiose': {
     desc:'Champignon Cercospora sp. - taches foliaires circulaires avec halo jaune, sporulation grisâtre sur face inférieure.',
     reco:'• Fongicide cuivrique ou mancozèbe\n• Éliminer les feuilles infectées\n• Améliorer la circulation d\'air entre plants\n• Éviter les arrosages par aspersion',
-    cultures:'Arachide, Sorgho, Niébé',icon:'🟤'
+    cultures:'Arachide, Sorgho, Niébé',icon:'<svg class=ico aria-hidden=true><use href=#i-bug></use></svg>'
   },
   'Charbon': {
     desc:'Champignon Ustilago sp. - épis transformés en masse poudreuse noire (spores). Contamination par les semences et le sol.',
     reco:'• Traitement des semences au thirame ou iprodione\n• Utiliser des semences certifiées\n• Rotation culturale\n• Éliminer les épis charbonneux avant maturation',
-    cultures:'Maïs, Sorgho, Mil',icon:'⚫'
+    cultures:'Maïs, Sorgho, Mil',icon:'<svg class=ico aria-hidden=true><use href=#i-bug></use></svg>'
   },
   'Chenilles légionnaires': {
     desc:'Spodoptera frugiperda (Légionnaire d\'automne) - larves dévorant les feuilles de maïs, dégâts sur l\'épi. Déjections caractéristiques.',
     reco:'• Traitement insecticide spinosad ou emamectine\n• Surveillance et comptage réguliers en début végétation\n• Traitement biologique Bacillus thuringiensis\n• Enfouir les plants très attaqués',
-    cultures:'Maïs, Sorgho',icon:'🟡'
+    cultures:'Maïs, Sorgho',icon:'<svg class=ico aria-hidden=true><use href=#i-bug></use></svg>'
   },
   'Pourriture bactérienne': {
     desc:'Bactéries Erwinia ou Pseudomonas - tissus spongieux, odeur nauséabonde. Se propage par l\'eau d\'irrigation et les blessures.',
     reco:'• Améliorer le drainage et aération des parcelles\n• Désinfection du matériel agricole à l\'eau de javel\n• Éviter les blessures mécaniques\n• Chaulage du sol si pH acide',
-    cultures:'Oignon, Tomate, Pomme de terre',icon:'🟤'
+    cultures:'Oignon, Tomate, Pomme de terre',icon:'<svg class=ico aria-hidden=true><use href=#i-bug></use></svg>'
   }
 }
 
@@ -1594,14 +1589,14 @@ function buildDiseasesTab() {
     var hasCrit = d.urgencies['Élevée'] || d.urgencies['Critique'] || 0
     var cls = hasCrit > d.cases*0.3 ? 'dc-high' : d.cases > 10 ? 'dc-med' : ''
     var reco = DISEASE_RECOS[d.name]
-    var icon = reco ? reco.icon : '🔵'
+    var icon = reco ? reco.icon : '<svg class=ico aria-hidden=true><use href=#i-bug></use></svg>'
     return '<div class="disease-card ' + cls + '">' +
       '<div style="font-size:18px;margin-bottom:6px">' + icon + '</div>' +
       '<div class="disease-name">' + escapeHtml(d.name) + '</div>' +
       '<div class="disease-stat">' + d.cases + '</div>' +
       '<div class="disease-meta">' +
-        (topCulture ? '🌱 ' + topCulture[0] + '<br>' : '') +
-        (topProvince ? '📍 ' + topProvince[0] + '<br>' : '') +
+        (topCulture ? '<svg class=ico aria-hidden=true><use href=#i-sprout></use></svg> ' + escapeHtml(topCulture[0]) + '<br>' : '') +
+        (topProvince ? '<svg class=ico aria-hidden=true><use href=#i-pin></use></svg> ' + escapeHtml(topProvince[0]) + '<br>' : '') +
         Math.round((d.cases/total)*100) + '% des cas' +
       '</div>' +
     '</div>'
