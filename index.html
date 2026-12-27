@@ -487,13 +487,23 @@ tbody tr:last-child td{border-bottom:none}
             <select id="fuDept">
               <option value="DGPV">DGPV</option><option value="SNPV">SNPV</option>
               <option value="DPSAA">DPSAA</option><option value="DGA">DGA</option>
-              <option value="DRAAH_CENTRE">DRAAH Centre</option><option value="DRAAH_NORD">DRAAH Nord</option>
-              <option value="DRAAH_OUEST">DRAAH Hauts-Bassins</option><option value="DRAAH_EST">DRAAH Est</option>
-              <option value="DRAAH_SAHEL">DRAAH Sahel</option><option value="DRAAH_CASCADES">DRAAH Cascades</option>
-              <option value="DRAAH_SUDOUEST">DRAAH Sud-Ouest</option><option value="DRAAH_MOUHOUN">DRAAH Boucle Mouhoun</option>
-              <option value="DRAAH_CENTRENORD">DRAAH Centre-Nord</option><option value="DRAAH_CENTREOUEST">DRAAH Centre-Ouest</option>
-              <option value="DRAAH_CENTRESUD">DRAAH Centre-Sud</option><option value="DRAAH_CENTREEST">DRAAH Centre-Est</option>
-              <option value="DRAAH_PLATEAU">DRAAH Plateau-Central</option>
+              <option value="DRAAH_CENTRE">DRAAH Kadiogo</option>
+              <option value="DRAAH_NORD">DRAAH Yaadga</option>
+              <option value="DRAAH_OUEST">DRAAH Guiriko</option>
+              <option value="DRAAH_EST">DRAAH Goulmou</option>
+              <option value="DRAAH_SAHEL">DRAAH Liptako</option>
+              <option value="DRAAH_CASCADES">DRAAH Tannounyan</option>
+              <option value="DRAAH_SUDOUEST">DRAAH Djôrô</option>
+              <option value="DRAAH_MOUHOUN">DRAAH Bankui</option>
+              <option value="DRAAH_CENTRENORD">DRAAH Kuilsé</option>
+              <option value="DRAAH_CENTREOUEST">DRAAH Nando</option>
+              <option value="DRAAH_CENTRESUD">DRAAH Nazinon</option>
+              <option value="DRAAH_CENTREEST">DRAAH Nakambé</option>
+              <option value="DRAAH_PLATEAU">DRAAH Oubri</option>
+              <option value="DRAAH_SIRBA">DRAAH Sirba</option>
+              <option value="DRAAH_SOUM">DRAAH Soum</option>
+              <option value="DRAAH_SOUROU">DRAAH Sourou</option>
+              <option value="DRAAH_TAPOA">DRAAH Tapoa</option>
             </select>
           </div>
         </div>
@@ -508,13 +518,23 @@ tbody tr:last-child td{border-bottom:none}
         <div class="form-group" id="fuRegionGroup" style="display:none;margin-bottom:14px">
           <label>Région</label>
           <select id="fuRegion">
-            <option value="Centre">Centre</option><option value="Nord">Nord</option>
-            <option value="Hauts-Bassins">Hauts-Bassins</option><option value="Est">Est</option>
-            <option value="Sahel">Sahel</option><option value="Cascades">Cascades</option>
-            <option value="Sud-Ouest">Sud-Ouest</option><option value="Boucle du Mouhoun">Boucle du Mouhoun</option>
-            <option value="Centre-Nord">Centre-Nord</option><option value="Centre-Ouest">Centre-Ouest</option>
-            <option value="Centre-Sud">Centre-Sud</option><option value="Centre-Est">Centre-Est</option>
-            <option value="Plateau-Central">Plateau-Central</option>
+            <option value="Bankui">Bankui (Dédougou)</option>
+            <option value="Djôrô">Djôrô (Gaoua)</option>
+            <option value="Goulmou">Goulmou (Fada N&#39;Gourma)</option>
+            <option value="Guiriko">Guiriko (Bobo-Dioulasso)</option>
+            <option value="Kadiogo">Kadiogo (Ouagadougou)</option>
+            <option value="Kuilsé">Kuilsé (Kaya)</option>
+            <option value="Liptako">Liptako (Dori)</option>
+            <option value="Nakambé">Nakambé (Tenkodogo)</option>
+            <option value="Nando">Nando (Koudougou)</option>
+            <option value="Nazinon">Nazinon (Manga)</option>
+            <option value="Oubri">Oubri (Ziniaré)</option>
+            <option value="Sirba">Sirba (Bogandé)</option>
+            <option value="Soum">Soum (Djibo)</option>
+            <option value="Sourou">Sourou (Tougan)</option>
+            <option value="Tannounyan">Tannounyan (Banfora)</option>
+            <option value="Tapoa">Tapoa (Diapaga)</option>
+            <option value="Yaadga">Yaadga (Ouahigouya)</option>
           </select>
         </div>
         <div style="display:flex;gap:10px">
@@ -911,19 +931,26 @@ async function renderBurkinaMap(stats) {
   if (!stats) stats = {}
   var provincesData = stats.provinces_data || []
   var regCounts = {}
-  provincesData.forEach(function(p) {
-    if (p.region) regCounts[p.region] = (regCounts[p.region]||0) + p.count
-  })
-  var maxCount = Math.max.apply(null, Object.values(regCounts).concat([1]))
 
+  // Anciens noms non découpés ; Est, Sahel et Boucle du Mouhoun n'ont pas d'équivalent unique
   var REGION_ALIASES = {
-    'Boucle du Mouhoun':['Boucle du Mouhoun','Boucle De Mouhoun','Boucle Du Mouhoun'],
-    'Centre':['Centre'],'Centre-Est':['Centre-Est','Centre Est'],
-    'Centre-Nord':['Centre-Nord','Centre Nord'],'Centre-Ouest':['Centre-Ouest','Centre Ouest'],
-    'Centre-Sud':['Centre-Sud','Centre Sud'],'Est':['Est'],
-    'Hauts-Bassins':['Hauts-Bassins','Hauts Bassins','Haut-Bassins'],
-    'Nord':['Nord'],'Plateau-Central':['Plateau-Central','Plateau Central'],
-    'Sahel':['Sahel'],'Cascades':['Cascades'],'Sud-Ouest':['Sud-Ouest','Sud Ouest']
+    'Bankui':["Bankui"],
+    'Djôrô':["Djôrô","Sud-Ouest","Sud Ouest"],
+    'Goulmou':["Goulmou"],
+    'Guiriko':["Guiriko","Hauts-Bassins","Hauts Bassins"],
+    'Kadiogo':["Kadiogo","Centre","Centre"],
+    'Kuilsé':["Kuilsé","Centre-Nord","Centre Nord"],
+    'Liptako':["Liptako"],
+    'Nakambé':["Nakambé","Centre-Est","Centre Est"],
+    'Nando':["Nando","Centre-Ouest","Centre Ouest"],
+    'Nazinon':["Nazinon","Centre-Sud","Centre Sud"],
+    'Oubri':["Oubri","Plateau-Central","Plateau Central"],
+    'Sirba':["Sirba"],
+    'Soum':["Soum"],
+    'Sourou':["Sourou"],
+    'Tannounyan':["Tannounyan","Cascades","Cascades"],
+    'Tapoa':["Tapoa"],
+    'Yaadga':["Yaadga","Nord","Nord"]
   }
   function matchRegion(n) {
     if (!n) return null; n = n.trim()
@@ -932,6 +959,11 @@ async function renderBurkinaMap(stats) {
     for (var k2 in regCounts) if (k2.toLowerCase()===n.toLowerCase()) return k2
     return null
   }
+  provincesData.forEach(function(p) {
+    var r = p.region && (matchRegion(p.region) || p.region)
+    if (r) regCounts[r] = (regCounts[r]||0) + p.count
+  })
+  var maxCount = Math.max.apply(null, Object.values(regCounts).concat([1]))
   function diagColor(c) {
     // Mêmes seuils et couleurs que la légende (#mapLegend)
     if (!c)    return '#ffffff'
@@ -997,11 +1029,8 @@ async function renderBurkinaMap(stats) {
 
     // ── Overlay GeoJSON choroplèthe (non-bloquant) ────────────────────
     ;(async function loadOverlay() {
-      var GEO_CACHE = 'bfa_geo_v4'
-      var URLS = [
-        'https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/BFA/ADM1/geoBoundaries-BFA-ADM1_simplified.geojson',
-        'https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/BFA/ADM1/geoBoundaries-BFA-ADM1.geojson'
-      ]
+      var GEO_CACHE = 'bfa_regions_2025'
+      var URLS = ['regions-2025.json']
       var geojson = null
       try { var c = sessionStorage.getItem(GEO_CACHE); if (c) geojson = JSON.parse(c) } catch(e){}
 
@@ -1026,19 +1055,23 @@ async function renderBurkinaMap(stats) {
       // Si GeoJSON indisponible : marqueurs circulaires sur les capitales régionales
       if (!geojson || !geojson.features) {
         var REGION_CAPS = [
-          {name:'Boucle du Mouhoun', lat:12.367, lon:-3.467},
-          {name:'Cascades',          lat:10.633, lon:-4.766},
-          {name:'Centre',            lat:12.365, lon:-1.534},
-          {name:'Centre-Est',        lat:11.783, lon:-0.367},
-          {name:'Centre-Nord',       lat:13.100, lon:-1.100},
-          {name:'Centre-Ouest',      lat:12.250, lon:-2.364},
-          {name:'Centre-Sud',        lat:11.667, lon:-1.067},
-          {name:'Est',               lat:12.060, lon: 0.350},
-          {name:'Hauts-Bassins',     lat:11.177, lon:-4.298},
-          {name:'Nord',              lat:13.583, lon:-2.416},
-          {name:'Plateau-Central',   lat:12.583, lon:-1.300},
-          {name:'Sahel',             lat:14.033, lon:-0.033},
-          {name:'Sud-Ouest',         lat:10.333, lon:-3.183}
+          {name:'Bankui', lat:12.46, lon:-3.46},
+          {name:'Djôrô', lat:10.33, lon:-3.18},
+          {name:'Goulmou', lat:12.06, lon:0.35},
+          {name:'Guiriko', lat:11.18, lon:-4.3},
+          {name:'Kadiogo', lat:12.37, lon:-1.53},
+          {name:'Kuilsé', lat:13.09, lon:-1.08},
+          {name:'Liptako', lat:14.03, lon:-0.03},
+          {name:'Nakambé', lat:11.78, lon:-0.37},
+          {name:'Nando', lat:12.25, lon:-2.36},
+          {name:'Nazinon', lat:11.67, lon:-1.07},
+          {name:'Oubri', lat:12.58, lon:-1.3},
+          {name:'Sirba', lat:12.97, lon:-0.14},
+          {name:'Soum', lat:14.1, lon:-1.63},
+          {name:'Sourou', lat:13.08, lon:-3.07},
+          {name:'Tannounyan', lat:10.63, lon:-4.76},
+          {name:'Tapoa', lat:12.07, lon:1.79},
+          {name:'Yaadga', lat:13.58, lon:-2.42}
         ]
         REGION_CAPS.forEach(function(r) {
           var nm = matchRegion(r.name) || r.name
@@ -1078,15 +1111,15 @@ async function renderBurkinaMap(stats) {
       // GeoJSON disponible : choroplèthe par région
       var geoLayer = L.geoJSON(geojson, {
         style: function(f) {
-          var rn = matchRegion(f.properties.shapeName || f.properties.NAME_1 || f.properties.name || '')
-          var cnt = rn ? (regCounts[rn] || 0) : 0
+          var rn = f.properties.region
+          var cnt = regCounts[rn] || 0
           return { fillColor: diagColor(cnt), fillOpacity: cnt ? 0.75 : 0.35, color: '#5d7a68', weight: 1 }
         },
         onEachFeature: function(f, layer) {
-          var rn = matchRegion(f.properties.shapeName || f.properties.NAME_1 || f.properties.name || '')
-          var cnt = rn ? (regCounts[rn] || 0) : 0
+          var rn = f.properties.region
+          var cnt = regCounts[rn] || 0
           var lbl = diagLabel(cnt)
-          var displayName = rn || f.properties.shapeName || f.properties.NAME_1 || '?'
+          var displayName = rn
           layer.on('mouseover', function(ev) {
             var vc = lbl ? lbl.col : 'rgba(255,255,255,.3)'
             layer.setStyle({fillOpacity: 0.9, color: '#1a5319', weight: 2})
@@ -1408,20 +1441,25 @@ function toggleRegionField() {
   document.getElementById('fuRegionGroup').style.display = document.getElementById('fuScope').value==='regional' ? 'block' : 'none'
 }
 
+// Noms seuls : ils servent à filtrer les diagnostics du compte régional
 var PROVINCES_MAP = {
-  "Centre":["Kadiogo (Ouagadougou)","Bazèga (Kombissiri)","Ganzourgou (Zorgho)","Kourwéogo (Boussé)","Bassitenga (Ziniaré)"],
-  "Nord":["Yatenga (Ouahigouya)","Loroum (Titao)","Passoré (Yako)","Zondoma (Gourcy)"],
-  "Hauts-Bassins":["Houet (Bobo-Dioulasso)","Kénédougou (Orodara)","Tuy (Houndé)"],
-  "Est":["Gourma (Fada N'Gourma)","Gnagna (Bogandé)","Komondjari (Gayéri)","Kompienga (Pama)","Tapoa (Diapaga)","Dyamongou (Kantchari)"],
-  "Sahel":["Oudalan (Gorom-Gorom)","Séno (Dori)","Djelgodji (Djibo)","Yagha (Sebba)","Karo-Peli (Arbinda)"],
-  "Cascades":["Comoé (Banfora)","Léraba (Sindou)"],
-  "Sud-Ouest":["Bougouriba (Diébougou)","Ioba (Dano)","Noumbiel (Batié)","Poni (Gaoua)"],
-  "Boucle du Mouhoun":["Balé (Boromo)","Banwa (Solenzo)","Kossin (Nouna)","Mouhoun (Dédougou)","Nayala (Toma)","Sourou (Tougan)"],
-  "Centre-Nord":["Bam (Kongoussi)","Namentenga (Boulsa)","Sandbondtenga (Kaya)"],
-  "Centre-Ouest":["Boulkiemdé (Koudougou)","Sanguié (Réo)","Sissili (Léo)","Ziro (Sapouy)"],
-  "Centre-Sud":["Bazèga (Kombissiri)","Nahouri (Pô)","Zoundwéogo (Manga)"],
-  "Centre-Est":["Boulgou (Tenkodogo)","Koulpélogo (Ouargaye)","Kouritenga (Koupéla)"],
-  "Plateau-Central":["Ganzourgou (Zorgho)","Kourwéogo (Boussé)","Bassitenga (Ziniaré)"]
+  "Bankui":["Balé","Banwa","Mouhoun"],
+  "Djôrô":["Bougouriba","Ioba","Noumbiel","Poni"],
+  "Goulmou":["Gourma","Kompienga"],
+  "Guiriko":["Houet","Kénédougou","Tuy"],
+  "Kadiogo":["Kadiogo"],
+  "Kuilsé":["Bam","Namentenga","Sandbondtenga"],
+  "Liptako":["Oudalan","Séno","Yagha"],
+  "Nakambé":["Boulgou","Koulpélogo","Kouritenga"],
+  "Nando":["Boulkiemdé","Sanguié","Sissili","Ziro"],
+  "Nazinon":["Bazèga","Nahouri","Zoundwéogo"],
+  "Oubri":["Bassitenga","Ganzourgou","Kourwéogo"],
+  "Sirba":["Gnagna","Komondjari"],
+  "Soum":["Djelgodji","Karo-Peli"],
+  "Sourou":["Kossin","Nayala","Sourou"],
+  "Tannounyan":["Comoé","Léraba"],
+  "Tapoa":["Gobnangou","Dyamongou"],
+  "Yaadga":["Loroum","Passoré","Yatenga","Zondoma"]
 }
 
 async function saveUser() {

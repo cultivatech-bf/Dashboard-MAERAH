@@ -3,8 +3,8 @@
 // autre site et ne sont jamais gardées ici.
 // Les trois tableaux de bord partagent la même adresse de base : chacun ne touche
 // qu'à son propre cache.
-var CACHE = 'cultivatech-ministere-1'
-var FICHIERS = ['./', 'cultivatech-app.js', 'manifest.webmanifest', 'icone-192.png']
+var CACHE = 'cultivatech-ministere-2'
+var FICHIERS = ['./', 'cultivatech-app.js', 'manifest.webmanifest', 'icone-192.png', 'regions-2025.json']
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FICHIERS) }))
